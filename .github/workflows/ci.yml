@@ -1,0 +1,33 @@
+name: table checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install the stable MoonBit toolchain
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/moon-install.sh" https://cli.moonbitlang.com/install/unix.sh
+          bash "$RUNNER_TEMP/moon-install.sh"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check the library and examples
+        run: |
+          moon version --all
+          moon fmt --check
+          moon check --deny-warn
+          moon build
+          moon test
+          moon run examples/door
+          moon build --target js
+          moon test --target js
+          node --test examples/check.test.mjs
+          moon package --list
