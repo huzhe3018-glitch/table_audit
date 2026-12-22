@@ -1,0 +1,13 @@
+_build/
+target/
+.mooncakes/
+.moon/
+.env*
+credentials.json
+*.docx
+*.xlsx
+*.zip
+*.pem
+*.key
+.DS_Store
+node_modules/

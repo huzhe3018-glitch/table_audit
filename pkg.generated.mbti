@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "huzhe3018-glitch/table_audit"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn audit(Array[Array[String]], Array[Bool], Array[Array[Bool]], Array[Array[String]]) -> Finding
+
+pub fn project(Array[Array[String]], Array[Bool], Array[Array[Bool]]) -> Result[Array[Array[String]], Finding]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Finding {
+  Clean
+  InvalidMask(Int32)
+  RowCount(Int32, Int32)
+  ColumnCount(Int32, Int32, Int32)
+  ChangedText(Int32, Int32)
+}
+
+// Type aliases
+
+// Traits
