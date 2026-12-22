@@ -1,0 +1,5 @@
+import {
+  "huzhe3018-glitch/table_audit" @audit,
+}
+
+pkgtype(kind: "executable")
