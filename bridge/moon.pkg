@@ -1,0 +1,10 @@
+import {
+  "huzhe3018-glitch/table_audit" @table,
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
