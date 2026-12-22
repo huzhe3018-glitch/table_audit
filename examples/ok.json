@@ -1,0 +1,6 @@
+{
+  "original": [["品名", "原数量", "确认数量"], ["门框", "80 套", "60 套"]],
+  "skip_rows": [false, false],
+  "skip_cells": [[false, true, false], [false, true, false]],
+  "output": [["品名", "确认数量"], ["门框", "60 套"]]
+}
